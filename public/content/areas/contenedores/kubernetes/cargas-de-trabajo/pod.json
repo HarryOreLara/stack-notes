@@ -1,0 +1,60 @@
+{
+  "id": "kubernetes-pod",
+  "slug": "pod",
+  "technologyId": "kubernetes",
+  "moduleId": "kubernetes-cargas",
+  "title": "Pod",
+  "summary": "Ejecuta uno o más contenedores como unidad mínima.",
+  "difficulty": "Inicial",
+  "tags": [
+    "workloads",
+    "contenedores"
+  ],
+  "versions": [
+    "Kubernetes 1.30"
+  ],
+  "relatedTopicIds": [
+    "kubernetes-resources",
+    "kubernetes-deployment",
+    "kubernetes-service",
+    "kubernetes-pvc"
+  ],
+  "references": [
+    {
+      "label": "Kubernetes: Concepts",
+      "url": "https://kubernetes.io/docs/concepts/"
+    },
+    {
+      "label": "Kubernetes: kubectl reference",
+      "url": "https://kubernetes.io/docs/reference/kubectl/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "concepto",
+      "title": "Qué hace",
+      "type": "explanation",
+      "text": "Unidad ejecutable mínima. Para cargas permanentes, prefiere un Deployment que recree los Pods."
+    },
+    {
+      "id": "cuando-usar",
+      "title": "Cuándo usarlo",
+      "type": "useCases",
+      "text": "Para cargas permanentes, crea Pods mediante un Deployment que pueda recrearlos."
+    },
+    {
+      "id": "ejemplo",
+      "title": "Ejemplo mínimo",
+      "type": "code",
+      "language": "yaml",
+      "version": "Kubernetes 1.30",
+      "code": "apiVersion: v1\nkind: Pod\nmetadata:\n  name: web-pod\n  namespace: demo\n  labels: { app: web }\nspec:\n  containers:\n    - name: nginx\n      image: nginx:1.27\n      ports: [{ containerPort: 80 }]"
+    },
+    {
+      "id": "problemas",
+      "title": "Problemas frecuentes",
+      "type": "troubleshooting",
+      "text": "Si queda Pending, inspecciona eventos con kubectl describe pod y revisa recursos disponibles."
+    }
+  ]
+}

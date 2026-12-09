@@ -1,0 +1,59 @@
+{
+  "id": "kubernetes-configmap",
+  "slug": "configmap",
+  "technologyId": "kubernetes",
+  "moduleId": "kubernetes-configuracion",
+  "title": "ConfigMap",
+  "summary": "Almacena configuración no sensible para los Pods.",
+  "difficulty": "Inicial",
+  "tags": [
+    "configuración",
+    "variables"
+  ],
+  "versions": [
+    "Kubernetes 1.30"
+  ],
+  "relatedTopicIds": [
+    "kubernetes-resources",
+    "kubernetes-secret",
+    "kubernetes-deployment"
+  ],
+  "references": [
+    {
+      "label": "Kubernetes: Concepts",
+      "url": "https://kubernetes.io/docs/concepts/"
+    },
+    {
+      "label": "Kubernetes: kubectl reference",
+      "url": "https://kubernetes.io/docs/reference/kubectl/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "concepto",
+      "title": "Qué hace",
+      "type": "explanation",
+      "text": "Almacena configuración no sensible que los Pods pueden leer como variables o archivos."
+    },
+    {
+      "id": "cuando-usar",
+      "title": "Cuándo usarlo",
+      "type": "useCases",
+      "text": "Úsalo para valores que puedan compartirse sin exponer credenciales. Secret es la opción para valores sensibles."
+    },
+    {
+      "id": "ejemplo",
+      "title": "Ejemplo mínimo",
+      "type": "code",
+      "language": "yaml",
+      "version": "Kubernetes 1.30",
+      "code": "apiVersion: v1\nkind: ConfigMap\nmetadata:\n  name: web-config\n  namespace: demo\ndata:\n  LOG_LEVEL: info"
+    },
+    {
+      "id": "problemas",
+      "title": "Problemas frecuentes",
+      "type": "troubleshooting",
+      "text": "Si el Pod no recibe un valor, revisa el nombre del ConfigMap y cómo se referencia."
+    }
+  ]
+}

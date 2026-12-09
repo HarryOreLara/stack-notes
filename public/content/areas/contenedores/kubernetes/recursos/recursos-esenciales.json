@@ -1,0 +1,63 @@
+{
+  "id": "kubernetes-resources",
+  "slug": "recursos-esenciales",
+  "technologyId": "kubernetes",
+  "moduleId": "kubernetes-recursos",
+  "title": "Mapa de recursos de Kubernetes",
+  "summary": "Comprende cómo se relacionan las cargas, la red, la configuración y el almacenamiento.",
+  "difficulty": "Intermedio",
+  "tags": [
+    "workloads",
+    "red",
+    "configuración",
+    "almacenamiento"
+  ],
+  "versions": [
+    "Kubernetes 1.30"
+  ],
+  "relatedTopicIds": [
+    "kubernetes-namespace",
+    "kubernetes-pod",
+    "kubernetes-deployment",
+    "kubernetes-hpa",
+    "kubernetes-service",
+    "kubernetes-ingress",
+    "kubernetes-configmap",
+    "kubernetes-secret",
+    "kubernetes-pvc"
+  ],
+  "references": [
+    {
+      "label": "Kubernetes: Concepts",
+      "url": "https://kubernetes.io/docs/concepts/"
+    },
+    {
+      "label": "Kubernetes: kubectl reference",
+      "url": "https://kubernetes.io/docs/reference/kubectl/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "mapa",
+      "title": "Cómo se relacionan",
+      "type": "explanation",
+      "text": "Namespace agrupa recursos. Deployment mantiene réplicas de Pods; Service ofrece un destino estable para esos Pods; Ingress expone rutas HTTP hacia el Service y requiere un controlador instalado. ConfigMap y Secret aportan configuración; PVC solicita almacenamiento; HPA cambia las réplicas de un Deployment según métricas. Los manifiestos son ejemplos independientes para un clúster Kubernetes 1.30; ajusta nombres, imagen y controlador a tu entorno."
+    },
+    {
+      "id": "comandos",
+      "title": "Aplicar e inspeccionar",
+      "type": "command",
+      "language": "bash",
+      "platform": "kubectl configurado para el clúster",
+      "version": "Kubernetes 1.30",
+      "code": "kubectl apply -f namespace.yaml\nkubectl apply -f deployment.yaml -n demo\nkubectl get pods,deploy,svc -n demo\nkubectl describe pod web-pod -n demo\nkubectl logs web-pod -n demo",
+      "explanation": "Comprueba primero el contexto activo con kubectl config current-context antes de aplicar cambios."
+    },
+    {
+      "id": "diagnostico",
+      "title": "Problemas frecuentes",
+      "type": "troubleshooting",
+      "text": "Pending: revisa eventos con kubectl describe pod y disponibilidad de recursos o PVC. ImagePullBackOff: verifica nombre de imagen y permisos del registro. Service sin respuesta: compara su selector con las etiquetas de los Pods y comprueba endpoints. Ingress sin tráfico: confirma controlador, DNS y clase. HPA sin métricas: revisa metrics-server y solicitudes de CPU."
+    }
+  ]
+}

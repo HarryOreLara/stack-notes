@@ -52,6 +52,20 @@
       "description": "Aplicaciones web"
     },
     {
+      "id": "react",
+      "areaId": "frontend",
+      "slug": "react",
+      "title": "React",
+      "description": "Contenido pendiente de publicar"
+    },
+    {
+      "id": "vue",
+      "areaId": "frontend",
+      "slug": "vue",
+      "title": "Vue",
+      "description": "Contenido pendiente de publicar"
+    },
+    {
       "id": "nestjs",
       "areaId": "backend",
       "slug": "nestjs",
@@ -102,6 +116,18 @@
       "title": "Componentes"
     },
     {
+      "id": "angular-enrutamiento",
+      "technologyId": "angular",
+      "slug": "enrutamiento",
+      "title": "Enrutamiento"
+    },
+    {
+      "id": "angular-formularios",
+      "technologyId": "angular",
+      "slug": "formularios",
+      "title": "Formularios"
+    },
+    {
       "id": "nestjs-controladores",
       "technologyId": "nestjs",
       "slug": "controladores",
@@ -123,7 +149,31 @@
       "id": "kubernetes-recursos",
       "technologyId": "kubernetes",
       "slug": "recursos",
-      "title": "Recursos"
+      "title": "Panorama"
+    },
+    {
+      "id": "kubernetes-cargas",
+      "technologyId": "kubernetes",
+      "slug": "cargas-de-trabajo",
+      "title": "Cargas de trabajo"
+    },
+    {
+      "id": "kubernetes-red",
+      "technologyId": "kubernetes",
+      "slug": "red",
+      "title": "Red y acceso"
+    },
+    {
+      "id": "kubernetes-configuracion",
+      "technologyId": "kubernetes",
+      "slug": "configuracion",
+      "title": "Configuración y organización"
+    },
+    {
+      "id": "kubernetes-almacenamiento",
+      "technologyId": "kubernetes",
+      "slug": "almacenamiento",
+      "title": "Almacenamiento"
     },
     {
       "id": "solid-principios",
@@ -161,7 +211,7 @@
         "troubleshooting"
       ],
       "searchText": "Qué es y cuándo usarlo Un signal guarda un valor y avisa a Angular cuando cambia. Úsalo para estado local que la plantilla lee, como un contador o un filtro. computed deriva un valor y se recalcula cuando cambian sus dependencias. Ejemplo de componente El valor se lee llamando al signal; update recibe el valor anterior. import { Component, computed, signal } from '@angular/core';\n\n@Component({\n  selector: 'app-counter',\n  template: `<button (click)=\"increment()\">{{ count() }} · doble: {{ double() }}</button>`\n})\nexport class Counter {\n  readonly count = signal(0);\n  readonly double = computed(() => this.count() * 2);\n  increment(): void { this.count.update(value => value + 1); }\n} Mantén las transformaciones derivadas en computed y actualiza el estado con set o update. Problemas frecuentes Si la vista no cambia, comprueba que se llama al signal con paréntesis y que la actualización se hace con set o update. Evita mutar un objeto existente sin cambiar su referencia.",
-      "file": "topics/angular-signals.json"
+      "file": "areas/frontend/angular/componentes/signals.json"
     },
     {
       "id": "nestjs-controller",
@@ -185,7 +235,7 @@
         "troubleshooting"
       ],
       "searchText": "Qué resuelve Un controlador recibe solicitudes HTTP y devuelve respuestas. La lógica reutilizable se coloca en un provider inyectable. Este ejemplo supone una aplicación NestJS ya creada. Controlador y servicio import { Controller, Get, Injectable, Module } from '@nestjs/common';\n\n@Injectable()\nclass HealthService {\n  status(): { status: string } { return { status: 'ok' }; }\n}\n\n@Controller('health')\nclass HealthController {\n  constructor(private readonly health: HealthService) {}\n  @Get() check(): { status: string } { return this.health.status(); }\n}\n\n@Module({ controllers: [HealthController], providers: [HealthService] })\nexport class HealthModule {} Importa HealthModule en el módulo raíz. GET /health devolverá un objeto JSON. Problemas frecuentes Si Nest no puede resolver HealthService, comprueba que está en providers del módulo. Si la ruta no responde, verifica que HealthModule esté importado en la aplicación.",
-      "file": "topics/nestjs-controller.json"
+      "file": "areas/backend/nestjs/controladores/controlador-basico.json"
     },
     {
       "id": "java-record",
@@ -209,7 +259,7 @@
         "troubleshooting"
       ],
       "searchText": "Qué es y cuándo usarlo Un record declara una clase cuyo estado se expresa en sus componentes. El compilador genera constructor, métodos de acceso, equals, hashCode y toString. Es útil para valores transportados entre capas; no sustituye una entidad con identidad y estado mutable. Ejemplo record UserSummary(long id, String name) {\n  UserSummary {\n    if (name == null || name.isBlank())\n      throw new IllegalArgumentException(\"name requerido\");\n  }\n}\n\nclass Demo {\n  public static void main(String[] args) {\n    var user = new UserSummary(1L, \"Ana\");\n    System.out.println(user.name());\n  }\n} Los componentes son finales, pero si contienen objetos mutables el record no garantiza inmutabilidad profunda. Problemas frecuentes El acceso es name(), no getName(). Un record no puede extender otra clase. Valida entradas en el constructor compacto cuando corresponda.",
-      "file": "topics/java-record.json"
+      "file": "areas/backend/java/lenguaje/records.json"
     },
     {
       "id": "docker-dockerfile",
@@ -234,15 +284,15 @@
         "troubleshooting"
       ],
       "searchText": "Imagen y contenedor Un Dockerfile define instrucciones para crear una imagen. Un contenedor es una instancia de esa imagen. Este ejemplo supone un proyecto Node.js con package-lock.json, script start y servidor que escucha en 0.0.0.0:3000. Dockerfile FROM node:20-alpine\nWORKDIR /app\nCOPY package*.json ./\nRUN npm ci --omit=dev\nCOPY . .\nEXPOSE 3000\nCMD [\"npm\", \"start\"] EXPOSE documenta el puerto; -p publica el puerto en el host. Para producción fija el digest de la imagen base y usa un usuario sin privilegios. Construir y ejecutar docker build -t mi-app:local .\ndocker run --rm -p 3000:3000 mi-app:local -t asigna nombre y etiqueta; --rm elimina el contenedor al parar; -p publica host:contenedor. macOS, Linux o PowerShell con Docker instalado Problemas frecuentes Si npm ci falla, comprueba package-lock.json. Si no responde, confirma que el servidor escucha en 0.0.0.0 y que el puerto de la aplicación coincide con -p.",
-      "file": "topics/docker-dockerfile.json"
+      "file": "areas/contenedores/docker/imagenes/dockerfile-basico.json"
     },
     {
       "id": "kubernetes-resources",
       "slug": "recursos-esenciales",
       "technologyId": "kubernetes",
       "moduleId": "kubernetes-recursos",
-      "title": "Recursos esenciales de Kubernetes",
-      "summary": "Relaciona Pod, Deployment, Service y otros recursos frecuentes con ejemplos mínimos.",
+      "title": "Mapa de recursos de Kubernetes",
+      "summary": "Comprende cómo se relacionan las cargas, la red, la configuración y el almacenamiento.",
       "difficulty": "Intermedio",
       "tags": [
         "workloads",
@@ -255,12 +305,227 @@
       ],
       "sectionTypes": [
         "explanation",
-        "code",
         "command",
         "troubleshooting"
       ],
-      "searchText": "Cómo se relacionan Namespace agrupa recursos. Deployment mantiene réplicas de Pods; Service ofrece un destino estable para esos Pods; Ingress expone rutas HTTP hacia el Service y requiere un controlador instalado. ConfigMap y Secret aportan configuración; PVC solicita almacenamiento; HPA cambia las réplicas de un Deployment según métricas. Los manifiestos son ejemplos independientes para un clúster Kubernetes 1.30; ajusta nombres, imagen y controlador a tu entorno. Namespace Úsalo para separar recursos por equipo o entorno. No es una frontera de seguridad por sí solo. apiVersion: v1\nkind: Namespace\nmetadata:\n  name: demo Pod Unidad ejecutable mínima. Para cargas permanentes, prefiere un Deployment que recree los Pods. apiVersion: v1\nkind: Pod\nmetadata:\n  name: web-pod\n  namespace: demo\n  labels: { app: web }\nspec:\n  containers:\n    - name: nginx\n      image: nginx:1.27\n      ports: [{ containerPort: 80 }] Deployment Mantiene dos réplicas y permite actualizaciones declarativas. El selector debe coincidir con las etiquetas del Pod. apiVersion: apps/v1\nkind: Deployment\nmetadata:\n  name: web\n  namespace: demo\nspec:\n  replicas: 2\n  selector:\n    matchLabels: { app: web }\n  template:\n    metadata:\n      labels: { app: web }\n    spec:\n      containers:\n        - name: nginx\n          image: nginx:1.27\n          ports: [{ containerPort: 80 }] Service ClusterIP permite acceder al Deployment dentro del clúster mediante un nombre estable. El selector busca Pods con app: web. apiVersion: v1\nkind: Service\nmetadata:\n  name: web\n  namespace: demo\nspec:\n  type: ClusterIP\n  selector: { app: web }\n  ports:\n    - port: 80\n      targetPort: 80 Ingress Expone HTTP hacia el Service. Necesitas un Ingress controller instalado y una clase configurada; el host es ilustrativo. apiVersion: networking.k8s.io/v1\nkind: Ingress\nmetadata:\n  name: web\n  namespace: demo\nspec:\n  rules:\n    - host: web.example.test\n      http:\n        paths:\n          - path: /\n            pathType: Prefix\n            backend:\n              service:\n                name: web\n                port: { number: 80 } ConfigMap Almacena configuración no sensible que los Pods pueden leer como variables o archivos. apiVersion: v1\nkind: ConfigMap\nmetadata:\n  name: web-config\n  namespace: demo\ndata:\n  LOG_LEVEL: info Secret Usa un Secret para datos sensibles. El valor mostrado es una marca de posición, nunca una credencial real. Evita guardar secretos reales en Git. apiVersion: v1\nkind: Secret\nmetadata:\n  name: web-secret\n  namespace: demo\ntype: Opaque\nstringData:\n  TOKEN: REEMPLAZAR_EN_ENTORNO_SEGURO stringData acepta texto plano en el manifiesto; crea el recurso mediante un proceso seguro y limita su acceso con RBAC. HorizontalPodAutoscaler Escala un Deployment entre 2 y 5 réplicas por utilización de CPU. Requiere métricas disponibles y solicitudes de CPU en los contenedores. apiVersion: autoscaling/v2\nkind: HorizontalPodAutoscaler\nmetadata:\n  name: web\n  namespace: demo\nspec:\n  scaleTargetRef:\n    apiVersion: apps/v1\n    kind: Deployment\n    name: web\n  minReplicas: 2\n  maxReplicas: 5\n  metrics:\n    - type: Resource\n      resource:\n        name: cpu\n        target:\n          type: Utilization\n          averageUtilization: 70 metrics-server (o proveedor equivalente) y resources.requests.cpu en el Deployment. PersistentVolumeClaim Solicita almacenamiento persistente para una carga con estado. La clase de almacenamiento disponible depende del clúster. apiVersion: v1\nkind: PersistentVolumeClaim\nmetadata:\n  name: web-data\n  namespace: demo\nspec:\n  accessModes: [ReadWriteOnce]\n  resources:\n    requests:\n      storage: 1Gi Aplicar e inspeccionar kubectl apply -f namespace.yaml\nkubectl apply -f deployment.yaml -n demo\nkubectl get pods,deploy,svc -n demo\nkubectl describe pod web-pod -n demo\nkubectl logs web-pod -n demo Comprueba primero el contexto activo con kubectl config current-context antes de aplicar cambios. kubectl configurado para el clúster Problemas frecuentes Pending: revisa eventos con kubectl describe pod y disponibilidad de recursos o PVC. ImagePullBackOff: verifica nombre de imagen y permisos del registro. Service sin respuesta: compara su selector con las etiquetas de los Pods y comprueba endpoints. Ingress sin tráfico: confirma controlador, DNS y clase. HPA sin métricas: revisa metrics-server y solicitudes de CPU.",
-      "file": "topics/kubernetes-resources.json"
+      "searchText": "Cómo se relacionan Namespace agrupa recursos. Deployment mantiene réplicas de Pods; Service ofrece un destino estable para esos Pods; Ingress expone rutas HTTP hacia el Service y requiere un controlador instalado. ConfigMap y Secret aportan configuración; PVC solicita almacenamiento; HPA cambia las réplicas de un Deployment según métricas. Los manifiestos son ejemplos independientes para un clúster Kubernetes 1.30; ajusta nombres, imagen y controlador a tu entorno. Aplicar e inspeccionar kubectl apply -f namespace.yaml\nkubectl apply -f deployment.yaml -n demo\nkubectl get pods,deploy,svc -n demo\nkubectl describe pod web-pod -n demo\nkubectl logs web-pod -n demo Comprueba primero el contexto activo con kubectl config current-context antes de aplicar cambios. kubectl configurado para el clúster Problemas frecuentes Pending: revisa eventos con kubectl describe pod y disponibilidad de recursos o PVC. ImagePullBackOff: verifica nombre de imagen y permisos del registro. Service sin respuesta: compara su selector con las etiquetas de los Pods y comprueba endpoints. Ingress sin tráfico: confirma controlador, DNS y clase. HPA sin métricas: revisa metrics-server y solicitudes de CPU.",
+      "file": "areas/contenedores/kubernetes/recursos/recursos-esenciales.json"
+    },
+    {
+      "id": "kubernetes-namespace",
+      "slug": "namespace",
+      "technologyId": "kubernetes",
+      "moduleId": "kubernetes-configuracion",
+      "title": "Namespace",
+      "summary": "Agrupa los recursos de un entorno o equipo.",
+      "difficulty": "Inicial",
+      "tags": [
+        "organización",
+        "aislamiento"
+      ],
+      "versions": [
+        "Kubernetes 1.30"
+      ],
+      "sectionTypes": [
+        "explanation",
+        "useCases",
+        "code",
+        "troubleshooting"
+      ],
+      "searchText": "Qué hace Úsalo para separar recursos por equipo o entorno. No es una frontera de seguridad por sí solo. Cuándo usarlo Úsalo para ubicar recursos de un mismo entorno; no reemplaza permisos RBAC. Ejemplo mínimo apiVersion: v1\nkind: Namespace\nmetadata:\n  name: demo Problemas frecuentes Si un recurso no aparece, comprueba el namespace usado en el manifiesto y en kubectl.",
+      "file": "areas/contenedores/kubernetes/configuracion/namespace.json"
+    },
+    {
+      "id": "kubernetes-pod",
+      "slug": "pod",
+      "technologyId": "kubernetes",
+      "moduleId": "kubernetes-cargas",
+      "title": "Pod",
+      "summary": "Ejecuta uno o más contenedores como unidad mínima.",
+      "difficulty": "Inicial",
+      "tags": [
+        "workloads",
+        "contenedores"
+      ],
+      "versions": [
+        "Kubernetes 1.30"
+      ],
+      "sectionTypes": [
+        "explanation",
+        "useCases",
+        "code",
+        "troubleshooting"
+      ],
+      "searchText": "Qué hace Unidad ejecutable mínima. Para cargas permanentes, prefiere un Deployment que recree los Pods. Cuándo usarlo Para cargas permanentes, crea Pods mediante un Deployment que pueda recrearlos. Ejemplo mínimo apiVersion: v1\nkind: Pod\nmetadata:\n  name: web-pod\n  namespace: demo\n  labels: { app: web }\nspec:\n  containers:\n    - name: nginx\n      image: nginx:1.27\n      ports: [{ containerPort: 80 }] Problemas frecuentes Si queda Pending, inspecciona eventos con kubectl describe pod y revisa recursos disponibles.",
+      "file": "areas/contenedores/kubernetes/cargas-de-trabajo/pod.json"
+    },
+    {
+      "id": "kubernetes-deployment",
+      "slug": "deployment",
+      "technologyId": "kubernetes",
+      "moduleId": "kubernetes-cargas",
+      "title": "Deployment",
+      "summary": "Mantiene réplicas de Pods y permite actualizaciones declarativas.",
+      "difficulty": "Inicial",
+      "tags": [
+        "workloads",
+        "réplicas"
+      ],
+      "versions": [
+        "Kubernetes 1.30"
+      ],
+      "sectionTypes": [
+        "explanation",
+        "useCases",
+        "code",
+        "troubleshooting"
+      ],
+      "searchText": "Qué hace Mantiene dos réplicas y permite actualizaciones declarativas. El selector debe coincidir con las etiquetas del Pod. Cuándo usarlo Úsalo para aplicaciones sin estado que necesitan réplicas y recuperación automática. Un Service puede darles una dirección estable. Ejemplo mínimo apiVersion: apps/v1\nkind: Deployment\nmetadata:\n  name: web\n  namespace: demo\nspec:\n  replicas: 2\n  selector:\n    matchLabels: { app: web }\n  template:\n    metadata:\n      labels: { app: web }\n    spec:\n      containers:\n        - name: nginx\n          image: nginx:1.27\n          ports: [{ containerPort: 80 }] Problemas frecuentes Si no aparecen Pods, compara selector y etiquetas de la plantilla; consulta eventos del Deployment.",
+      "file": "areas/contenedores/kubernetes/cargas-de-trabajo/deployment.json"
+    },
+    {
+      "id": "kubernetes-hpa",
+      "slug": "hpa",
+      "technologyId": "kubernetes",
+      "moduleId": "kubernetes-cargas",
+      "title": "HorizontalPodAutoscaler (HPA)",
+      "summary": "Ajusta las réplicas de un Deployment según métricas.",
+      "difficulty": "Intermedio",
+      "tags": [
+        "escalado",
+        "métricas"
+      ],
+      "versions": [
+        "Kubernetes 1.30"
+      ],
+      "sectionTypes": [
+        "explanation",
+        "useCases",
+        "code",
+        "troubleshooting"
+      ],
+      "searchText": "Qué hace Escala un Deployment entre 2 y 5 réplicas por utilización de CPU. Requiere métricas disponibles y solicitudes de CPU en los contenedores. Cuándo usarlo Úsalo cuando la carga varía y el clúster dispone de métricas; este ejemplo requiere solicitudes de CPU en los Pods. Ejemplo mínimo apiVersion: autoscaling/v2\nkind: HorizontalPodAutoscaler\nmetadata:\n  name: web\n  namespace: demo\nspec:\n  scaleTargetRef:\n    apiVersion: apps/v1\n    kind: Deployment\n    name: web\n  minReplicas: 2\n  maxReplicas: 5\n  metrics:\n    - type: Resource\n      resource:\n        name: cpu\n        target:\n          type: Utilization\n          averageUtilization: 70 metrics-server (o proveedor equivalente) y resources.requests.cpu en el Deployment. Problemas frecuentes Si muestra métricas desconocidas, revisa metrics-server y resources.requests.cpu.",
+      "file": "areas/contenedores/kubernetes/cargas-de-trabajo/hpa.json"
+    },
+    {
+      "id": "kubernetes-service",
+      "slug": "service",
+      "technologyId": "kubernetes",
+      "moduleId": "kubernetes-red",
+      "title": "Service",
+      "summary": "Ofrece una dirección estable a un conjunto de Pods.",
+      "difficulty": "Inicial",
+      "tags": [
+        "red",
+        "servicios"
+      ],
+      "versions": [
+        "Kubernetes 1.30"
+      ],
+      "sectionTypes": [
+        "explanation",
+        "useCases",
+        "code",
+        "troubleshooting"
+      ],
+      "searchText": "Qué hace ClusterIP permite acceder al Deployment dentro del clúster mediante un nombre estable. El selector busca Pods con app: web. Cuándo usarlo ClusterIP sirve para acceso dentro del clúster. Ingress puede dirigir tráfico HTTP hacia este Service. Ejemplo mínimo apiVersion: v1\nkind: Service\nmetadata:\n  name: web\n  namespace: demo\nspec:\n  type: ClusterIP\n  selector: { app: web }\n  ports:\n    - port: 80\n      targetPort: 80 Problemas frecuentes Si no responde, compara el selector con las etiquetas de los Pods y revisa sus endpoints.",
+      "file": "areas/contenedores/kubernetes/red/service.json"
+    },
+    {
+      "id": "kubernetes-ingress",
+      "slug": "ingress",
+      "technologyId": "kubernetes",
+      "moduleId": "kubernetes-red",
+      "title": "Ingress",
+      "summary": "Dirige solicitudes HTTP hacia un Service.",
+      "difficulty": "Intermedio",
+      "tags": [
+        "red",
+        "http"
+      ],
+      "versions": [
+        "Kubernetes 1.30"
+      ],
+      "sectionTypes": [
+        "explanation",
+        "useCases",
+        "code",
+        "troubleshooting"
+      ],
+      "searchText": "Qué hace Expone HTTP hacia el Service. Necesitas un Ingress controller instalado y una clase configurada; el host es ilustrativo. Cuándo usarlo Úsalo para publicar rutas HTTP; requiere un Ingress controller instalado y una clase configurada. Ejemplo mínimo apiVersion: networking.k8s.io/v1\nkind: Ingress\nmetadata:\n  name: web\n  namespace: demo\nspec:\n  rules:\n    - host: web.example.test\n      http:\n        paths:\n          - path: /\n            pathType: Prefix\n            backend:\n              service:\n                name: web\n                port: { number: 80 } Problemas frecuentes Si no llega tráfico, revisa el controlador, DNS, clase y Service de destino.",
+      "file": "areas/contenedores/kubernetes/red/ingress.json"
+    },
+    {
+      "id": "kubernetes-configmap",
+      "slug": "configmap",
+      "technologyId": "kubernetes",
+      "moduleId": "kubernetes-configuracion",
+      "title": "ConfigMap",
+      "summary": "Almacena configuración no sensible para los Pods.",
+      "difficulty": "Inicial",
+      "tags": [
+        "configuración",
+        "variables"
+      ],
+      "versions": [
+        "Kubernetes 1.30"
+      ],
+      "sectionTypes": [
+        "explanation",
+        "useCases",
+        "code",
+        "troubleshooting"
+      ],
+      "searchText": "Qué hace Almacena configuración no sensible que los Pods pueden leer como variables o archivos. Cuándo usarlo Úsalo para valores que puedan compartirse sin exponer credenciales. Secret es la opción para valores sensibles. Ejemplo mínimo apiVersion: v1\nkind: ConfigMap\nmetadata:\n  name: web-config\n  namespace: demo\ndata:\n  LOG_LEVEL: info Problemas frecuentes Si el Pod no recibe un valor, revisa el nombre del ConfigMap y cómo se referencia.",
+      "file": "areas/contenedores/kubernetes/configuracion/configmap.json"
+    },
+    {
+      "id": "kubernetes-secret",
+      "slug": "secret",
+      "technologyId": "kubernetes",
+      "moduleId": "kubernetes-configuracion",
+      "title": "Secret",
+      "summary": "Guarda datos sensibles que pueden consumir los Pods.",
+      "difficulty": "Intermedio",
+      "tags": [
+        "configuración",
+        "seguridad"
+      ],
+      "versions": [
+        "Kubernetes 1.30"
+      ],
+      "sectionTypes": [
+        "explanation",
+        "useCases",
+        "code",
+        "troubleshooting"
+      ],
+      "searchText": "Qué hace Usa un Secret para datos sensibles. El valor mostrado es una marca de posición, nunca una credencial real. Evita guardar secretos reales en Git. Cuándo usarlo Úsalo para credenciales y limita el acceso con RBAC. No guardes valores reales en el repositorio. Ejemplo mínimo apiVersion: v1\nkind: Secret\nmetadata:\n  name: web-secret\n  namespace: demo\ntype: Opaque\nstringData:\n  TOKEN: REEMPLAZAR_EN_ENTORNO_SEGURO stringData acepta texto plano en el manifiesto; crea el recurso mediante un proceso seguro y limita su acceso con RBAC. Problemas frecuentes Si un Pod no arranca por una referencia, revisa el nombre del Secret y el namespace.",
+      "file": "areas/contenedores/kubernetes/configuracion/secret.json"
+    },
+    {
+      "id": "kubernetes-pvc",
+      "slug": "pvc",
+      "technologyId": "kubernetes",
+      "moduleId": "kubernetes-almacenamiento",
+      "title": "PersistentVolumeClaim (PVC)",
+      "summary": "Solicita almacenamiento persistente para una carga con estado.",
+      "difficulty": "Intermedio",
+      "tags": [
+        "almacenamiento",
+        "volúmenes"
+      ],
+      "versions": [
+        "Kubernetes 1.30"
+      ],
+      "sectionTypes": [
+        "explanation",
+        "useCases",
+        "code",
+        "troubleshooting"
+      ],
+      "searchText": "Qué hace Solicita almacenamiento persistente para una carga con estado. La clase de almacenamiento disponible depende del clúster. Cuándo usarlo Úsalo cuando los datos deban sobrevivir al reemplazo de un Pod; depende de una clase de almacenamiento disponible. Ejemplo mínimo apiVersion: v1\nkind: PersistentVolumeClaim\nmetadata:\n  name: web-data\n  namespace: demo\nspec:\n  accessModes: [ReadWriteOnce]\n  resources:\n    requests:\n      storage: 1Gi Problemas frecuentes Si queda Pending, revisa la clase de almacenamiento, la capacidad solicitada y los eventos del PVC.",
+      "file": "areas/contenedores/kubernetes/almacenamiento/pvc.json"
     },
     {
       "id": "solid-srp",
@@ -285,7 +550,7 @@
         "troubleshooting"
       ],
       "searchText": "Qué significa Una unidad debería tener una razón principal para cambiar. Si el formato de un informe y su persistencia cambian por motivos distintos, separarlos reduce acoplamiento. No significa crear una clase por cada línea de código. Cuándo aplicarlo Busca responsabilidades que evolucionan por actores o reglas diferentes. Una clase que valida pedidos y además escribe archivos mezcla políticas de negocio y detalles de almacenamiento. Separar reglas de salida class InvoiceCalculator {\n  total(items: { price: number }[]): number {\n    return items.reduce((sum, item) => sum + item.price, 0);\n  }\n}\n\nclass InvoiceFormatter {\n  format(total: number): string {\n    return `Total: ${total.toFixed(2)}`;\n  }\n} Cálculo y formato pueden cambiar de forma independiente. Problemas frecuentes Evita dividir una responsabilidad coherente en clases triviales. Evalúa las razones reales de cambio y el costo de navegar entre archivos.",
-      "file": "topics/solid-srp.json"
+      "file": "areas/arquitectura/solid/principios/responsabilidad-unica.json"
     },
     {
       "id": "patrones-factory",
@@ -310,7 +575,7 @@
         "troubleshooting"
       ],
       "searchText": "Qué resuelve Factory Method permite que subclases decidan qué producto concreto crear mediante un método de fábrica. El cliente trabaja con una interfaz común. Para una simple selección sin jerarquía de creadores, una función fábrica puede ser suficiente. Cuándo usarlo Úsalo cuando varios creadores comparten un flujo pero necesitan diferentes implementaciones de un producto, por ejemplo, distintos canales de notificación. Ejemplo en Java interface Sender { void send(String message); }\nclass EmailSender implements Sender {\n  public void send(String message) { System.out.println(message); }\n}\nabstract class Notification {\n  protected abstract Sender createSender();\n  public void notifyUser(String message) { createSender().send(message); }\n}\nclass EmailNotification extends Notification {\n  protected Sender createSender() { return new EmailSender(); }\n} Notification define el flujo; EmailNotification decide el producto concreto. Problemas frecuentes No crees jerarquías para una única implementación estable. Si solo necesitas elegir entre dos valores, una función simple suele bastar.",
-      "file": "topics/patrones-factory.json"
+      "file": "areas/arquitectura/patrones/creacionales/factory-method.json"
     }
   ]
 }

@@ -5,7 +5,7 @@ const data: Manifest = {
   areas: [{ id:'frontend', slug:'frontend', title:'Frontend', description:'Web' }],
   technologies: [{ id:'angular', areaId:'frontend', slug:'angular', title:'Angular', description:'Framework' }],
   modules: [{ id:'components', technologyId:'angular', slug:'components', title:'Componentes' }],
-  topics: [{ id:'signals', slug:'signals', technologyId:'angular', moduleId:'components', title:'Estado con signals', summary:'Estado reactivo', difficulty:'Inicial', tags:['reactividad'], versions:['Angular 20'], sectionTypes:['code'], searchText:'signal update contador', file:'topics/signals.json' }]
+  topics: [{ id:'signals', slug:'signals', technologyId:'angular', moduleId:'components', title:'Estado con signals', summary:'Estado reactivo', difficulty:'Inicial', tags:['reactividad'], versions:['Angular 20'], sectionTypes:['code'], searchText:'signal update contador', file:'areas/frontend/angular/components/signals.json' }]
 };
 describe('contenido estático', () => {
   it('valida referencias del índice y rechaza JSON inválido', () => {

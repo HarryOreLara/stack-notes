@@ -20,20 +20,20 @@ El proyecto aún no tiene script de lint. `validate:content` comprueba JSON, IDs
 - `src/app/core/`: modelos, validación, carga diferida, búsqueda y tema.
 - `src/app/shared/`: bloque de código copiable.
 - `src/app/features/home/`: portada y áreas.
-- `src/app/features/library/`: listado, filtros y detalle.
+- `src/app/features/library/`: exploración por área, tecnología y módulo; búsqueda global, filtros y detalle.
 - `public/content/manifest.json`: índice pequeño para navegación y búsqueda.
-- `public/content/topics/*.json`: temas cargados al abrirlos.
+- `public/content/areas/<área>/<tecnología>/<módulo>/*.json`: temas cargados al abrirlos.
 
-Las rutas son `/`, `/biblioteca`, `/biblioteca/:tecnologia`, `/biblioteca/:tecnologia/:modulo` y `/biblioteca/:tecnologia/:modulo/:tema`. La búsqueda y los filtros de biblioteca usan query params (`q`, `area`, `technology`, `module`, `difficulty`, `version`, `type`) para compartir la vista. Las páginas se cargan con `loadComponent`.
+La navegación principal sigue `/` → `/areas/:area` → `/areas/:area/:tecnologia` → `/areas/:area/:tecnologia/:modulo` → tema. Cada tema conserva su URL `/biblioteca/:tecnologia/:modulo/:tema`; las rutas antiguas de tecnología y módulo bajo `/biblioteca/` siguen abriendo la vista jerárquica. Solo `/biblioteca` muestra la búsqueda y los filtros globales. Sus query params (`q`, `area`, `technology`, `module`, `difficulty`, `version`, `type`) permiten compartir una búsqueda. Las páginas se cargan con `loadComponent`.
 
 Al publicar los archivos estáticos, configura el servidor para devolver `index.html` en rutas de la aplicación; los archivos de `/content/` deben seguir sirviéndose como JSON. `ng serve` ya ofrece este comportamiento durante desarrollo.
 
 ## Añadir contenido
 
 1. Añade un área a `areas` en `manifest.json` si no existe. Dale `id` y `slug` únicos.
-2. Añade una tecnología con `areaId` y un módulo con `technologyId`.
-3. Crea `public/content/topics/<slug>.json`. Incluye `id`, `slug`, `technologyId`, `moduleId`, `title`, `summary`, `difficulty`, `tags`, `versions`, `sections`, `relatedTopicIds` y `references`. Cada sección lleva `id`, `title` y `type`. Para `code` o `command`, añade `code` y `language`; indica `version`, `platform` y `requirements` cuando importe.
-4. Añade la entrada al arreglo `topics` del manifiesto con los mismos IDs y metadatos y `file: "topics/<slug>.json"`.
+2. Añade una tecnología con `areaId` y sus módulos con `technologyId`. Pueden existir tecnologías o módulos sin temas: la navegación los muestra como contenido pendiente.
+3. Crea `public/content/areas/<área>/<tecnología>/<módulo>/<slug>.json`. Incluye `id`, `slug`, `technologyId`, `moduleId`, `title`, `summary`, `difficulty`, `tags`, `versions`, `sections`, `relatedTopicIds` y `references`. Cada sección lleva `id`, `title` y `type`. Para `code` o `command`, añade `code` y `language`; indica `version`, `platform` y `requirements` cuando importe.
+4. Añade la entrada al arreglo `topics` del manifiesto con los mismos IDs y metadatos y la ruta `file: "areas/<área>/<tecnología>/<módulo>/<slug>.json"`.
 5. Ejecuta `npm run sync:content`: genera `sectionTypes` y `searchText` desde el tema completo, incluidos texto y código. Después ejecuta `npm run validate:content`, pruebas y build.
 
 Ejemplo mínimo:
@@ -69,4 +69,4 @@ Tailwind CSS 4 se integra mediante PostCSS en `.postcssrc.json`. Los estilos pri
 
 ## Contenido inicial
 
-Hay siete temas publicados: Angular, NestJS, Java, Docker, Kubernetes, SOLID y patrones de diseño. Las áreas Cloud, Datos y Operaciones están visibles y marcadas como pendientes; no contienen tarjetas que simulen contenido publicado.
+Hay temas publicados para Angular, NestJS, Java, Docker, Kubernetes, SOLID y patrones de diseño. Kubernetes organiza Pod, Deployment y HPA en cargas de trabajo; Service e Ingress en red; Namespace, ConfigMap y Secret en configuración; y PVC en almacenamiento. React, Vue, Enrutamiento y Formularios de Angular están preparados y marcados como pendientes. Cloud, Datos y Operaciones también aparecen como pendientes.

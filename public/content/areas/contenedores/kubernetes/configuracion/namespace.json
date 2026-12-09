@@ -1,0 +1,60 @@
+{
+  "id": "kubernetes-namespace",
+  "slug": "namespace",
+  "technologyId": "kubernetes",
+  "moduleId": "kubernetes-configuracion",
+  "title": "Namespace",
+  "summary": "Agrupa los recursos de un entorno o equipo.",
+  "difficulty": "Inicial",
+  "tags": [
+    "organización",
+    "aislamiento"
+  ],
+  "versions": [
+    "Kubernetes 1.30"
+  ],
+  "relatedTopicIds": [
+    "kubernetes-resources",
+    "kubernetes-pod",
+    "kubernetes-configmap",
+    "kubernetes-secret"
+  ],
+  "references": [
+    {
+      "label": "Kubernetes: Concepts",
+      "url": "https://kubernetes.io/docs/concepts/"
+    },
+    {
+      "label": "Kubernetes: kubectl reference",
+      "url": "https://kubernetes.io/docs/reference/kubectl/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "concepto",
+      "title": "Qué hace",
+      "type": "explanation",
+      "text": "Úsalo para separar recursos por equipo o entorno. No es una frontera de seguridad por sí solo."
+    },
+    {
+      "id": "cuando-usar",
+      "title": "Cuándo usarlo",
+      "type": "useCases",
+      "text": "Úsalo para ubicar recursos de un mismo entorno; no reemplaza permisos RBAC."
+    },
+    {
+      "id": "ejemplo",
+      "title": "Ejemplo mínimo",
+      "type": "code",
+      "language": "yaml",
+      "version": "Kubernetes 1.30",
+      "code": "apiVersion: v1\nkind: Namespace\nmetadata:\n  name: demo"
+    },
+    {
+      "id": "problemas",
+      "title": "Problemas frecuentes",
+      "type": "troubleshooting",
+      "text": "Si un recurso no aparece, comprueba el namespace usado en el manifiesto y en kubectl."
+    }
+  ]
+}

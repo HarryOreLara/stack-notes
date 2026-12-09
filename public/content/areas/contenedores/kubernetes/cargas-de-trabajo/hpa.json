@@ -1,0 +1,59 @@
+{
+  "id": "kubernetes-hpa",
+  "slug": "hpa",
+  "technologyId": "kubernetes",
+  "moduleId": "kubernetes-cargas",
+  "title": "HorizontalPodAutoscaler (HPA)",
+  "summary": "Ajusta las réplicas de un Deployment según métricas.",
+  "difficulty": "Intermedio",
+  "tags": [
+    "escalado",
+    "métricas"
+  ],
+  "versions": [
+    "Kubernetes 1.30"
+  ],
+  "relatedTopicIds": [
+    "kubernetes-resources",
+    "kubernetes-deployment"
+  ],
+  "references": [
+    {
+      "label": "Kubernetes: Concepts",
+      "url": "https://kubernetes.io/docs/concepts/"
+    },
+    {
+      "label": "Kubernetes: kubectl reference",
+      "url": "https://kubernetes.io/docs/reference/kubectl/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "concepto",
+      "title": "Qué hace",
+      "type": "explanation",
+      "text": "Escala un Deployment entre 2 y 5 réplicas por utilización de CPU. Requiere métricas disponibles y solicitudes de CPU en los contenedores."
+    },
+    {
+      "id": "cuando-usar",
+      "title": "Cuándo usarlo",
+      "type": "useCases",
+      "text": "Úsalo cuando la carga varía y el clúster dispone de métricas; este ejemplo requiere solicitudes de CPU en los Pods."
+    },
+    {
+      "id": "ejemplo",
+      "title": "Ejemplo mínimo",
+      "type": "code",
+      "language": "yaml",
+      "version": "Kubernetes 1.30",
+      "code": "apiVersion: autoscaling/v2\nkind: HorizontalPodAutoscaler\nmetadata:\n  name: web\n  namespace: demo\nspec:\n  scaleTargetRef:\n    apiVersion: apps/v1\n    kind: Deployment\n    name: web\n  minReplicas: 2\n  maxReplicas: 5\n  metrics:\n    - type: Resource\n      resource:\n        name: cpu\n        target:\n          type: Utilization\n          averageUtilization: 70",
+      "requirements": "metrics-server (o proveedor equivalente) y resources.requests.cpu en el Deployment."
+    },
+    {
+      "id": "problemas",
+      "title": "Problemas frecuentes",
+      "type": "troubleshooting",
+      "text": "Si muestra métricas desconocidas, revisa metrics-server y resources.requests.cpu."
+    }
+  ]
+}

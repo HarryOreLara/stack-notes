@@ -1,0 +1,58 @@
+{
+  "id": "kubernetes-pvc",
+  "slug": "pvc",
+  "technologyId": "kubernetes",
+  "moduleId": "kubernetes-almacenamiento",
+  "title": "PersistentVolumeClaim (PVC)",
+  "summary": "Solicita almacenamiento persistente para una carga con estado.",
+  "difficulty": "Intermedio",
+  "tags": [
+    "almacenamiento",
+    "volúmenes"
+  ],
+  "versions": [
+    "Kubernetes 1.30"
+  ],
+  "relatedTopicIds": [
+    "kubernetes-resources",
+    "kubernetes-pod"
+  ],
+  "references": [
+    {
+      "label": "Kubernetes: Concepts",
+      "url": "https://kubernetes.io/docs/concepts/"
+    },
+    {
+      "label": "Kubernetes: kubectl reference",
+      "url": "https://kubernetes.io/docs/reference/kubectl/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "concepto",
+      "title": "Qué hace",
+      "type": "explanation",
+      "text": "Solicita almacenamiento persistente para una carga con estado. La clase de almacenamiento disponible depende del clúster."
+    },
+    {
+      "id": "cuando-usar",
+      "title": "Cuándo usarlo",
+      "type": "useCases",
+      "text": "Úsalo cuando los datos deban sobrevivir al reemplazo de un Pod; depende de una clase de almacenamiento disponible."
+    },
+    {
+      "id": "ejemplo",
+      "title": "Ejemplo mínimo",
+      "type": "code",
+      "language": "yaml",
+      "version": "Kubernetes 1.30",
+      "code": "apiVersion: v1\nkind: PersistentVolumeClaim\nmetadata:\n  name: web-data\n  namespace: demo\nspec:\n  accessModes: [ReadWriteOnce]\n  resources:\n    requests:\n      storage: 1Gi"
+    },
+    {
+      "id": "problemas",
+      "title": "Problemas frecuentes",
+      "type": "troubleshooting",
+      "text": "Si queda Pending, revisa la clase de almacenamiento, la capacidad solicitada y los eventos del PVC."
+    }
+  ]
+}

@@ -13,12 +13,19 @@ for (const [name, items] of Object.entries({areas:data.areas, technologies:data.
 const areaIds = new Set(data.areas.map(item => item.id));
 const techIds = new Set(data.technologies.map(item => item.id));
 const modules = new Map(data.modules.map(item => [item.id, item.technologyId]));
+const areasById = new Map(data.areas.map(item => [item.id, item]));
+const technologiesById = new Map(data.technologies.map(item => [item.id, item]));
+const modulesById = new Map(data.modules.map(item => [item.id, item]));
 const topicIds = new Set(data.topics.map(item => item.id));
 for (const technology of data.technologies) if (!areaIds.has(technology.areaId)) throw new Error(`Área desconocida: ${technology.id}`);
 for (const module of data.modules) if (!techIds.has(module.technologyId)) throw new Error(`Tecnología desconocida: ${module.id}`);
 for (const index of data.topics) {
-  if (!/^topics\/[a-z0-9-]+\.json$/.test(index.file)) throw new Error(`Ruta no válida: ${index.file}`);
+  if (!/^areas\/[a-z0-9-]+\/[a-z0-9-]+\/[a-z0-9-]+\/[a-z0-9-]+\.json$/.test(index.file)) throw new Error(`Ruta no válida: ${index.file}`);
   if (!techIds.has(index.technologyId) || modules.get(index.moduleId) !== index.technologyId) throw new Error(`Jerarquía inválida: ${index.id}`);
+  const technology = technologiesById.get(index.technologyId);
+  const module = modulesById.get(index.moduleId);
+  const area = areasById.get(technology.areaId);
+  if (index.file !== `areas/${area.slug}/${technology.slug}/${module.slug}/${index.slug}.json`) throw new Error(`Archivo fuera de la jerarquía: ${index.id}`);
   const topic = read(index.file);
   for (const field of ['id','slug','technologyId','moduleId','title','summary','difficulty']) if (topic[field] !== index[field]) throw new Error(`Índice desactualizado: ${index.id}.${field}`);
   if (!Array.isArray(topic.sections) || !topic.sections.length) throw new Error(`Sin secciones: ${index.id}`);

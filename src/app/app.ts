@@ -44,8 +44,7 @@ import { Theme, ThemeService, themes } from './core/theme.service';
         @if (content.manifest(); as data) {
           @for (area of data.areas; track area.id) {
             <a
-              routerLink="/biblioteca"
-              [queryParams]="{ area: area.id }"
+              [routerLink]="['/areas', area.slug]"
               (click)="menuOpen.set(false)"
               ><span class="nav-dot"></span>{{ area.title }}</a
             >

@@ -1,0 +1,58 @@
+{
+  "id": "kubernetes-ingress",
+  "slug": "ingress",
+  "technologyId": "kubernetes",
+  "moduleId": "kubernetes-red",
+  "title": "Ingress",
+  "summary": "Dirige solicitudes HTTP hacia un Service.",
+  "difficulty": "Intermedio",
+  "tags": [
+    "red",
+    "http"
+  ],
+  "versions": [
+    "Kubernetes 1.30"
+  ],
+  "relatedTopicIds": [
+    "kubernetes-resources",
+    "kubernetes-service"
+  ],
+  "references": [
+    {
+      "label": "Kubernetes: Concepts",
+      "url": "https://kubernetes.io/docs/concepts/"
+    },
+    {
+      "label": "Kubernetes: kubectl reference",
+      "url": "https://kubernetes.io/docs/reference/kubectl/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "concepto",
+      "title": "Qué hace",
+      "type": "explanation",
+      "text": "Expone HTTP hacia el Service. Necesitas un Ingress controller instalado y una clase configurada; el host es ilustrativo."
+    },
+    {
+      "id": "cuando-usar",
+      "title": "Cuándo usarlo",
+      "type": "useCases",
+      "text": "Úsalo para publicar rutas HTTP; requiere un Ingress controller instalado y una clase configurada."
+    },
+    {
+      "id": "ejemplo",
+      "title": "Ejemplo mínimo",
+      "type": "code",
+      "language": "yaml",
+      "version": "Kubernetes 1.30",
+      "code": "apiVersion: networking.k8s.io/v1\nkind: Ingress\nmetadata:\n  name: web\n  namespace: demo\nspec:\n  rules:\n    - host: web.example.test\n      http:\n        paths:\n          - path: /\n            pathType: Prefix\n            backend:\n              service:\n                name: web\n                port: { number: 80 }"
+    },
+    {
+      "id": "problemas",
+      "title": "Problemas frecuentes",
+      "type": "troubleshooting",
+      "text": "Si no llega tráfico, revisa el controlador, DNS, clase y Service de destino."
+    }
+  ]
+}

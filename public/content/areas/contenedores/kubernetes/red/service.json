@@ -1,0 +1,59 @@
+{
+  "id": "kubernetes-service",
+  "slug": "service",
+  "technologyId": "kubernetes",
+  "moduleId": "kubernetes-red",
+  "title": "Service",
+  "summary": "Ofrece una dirección estable a un conjunto de Pods.",
+  "difficulty": "Inicial",
+  "tags": [
+    "red",
+    "servicios"
+  ],
+  "versions": [
+    "Kubernetes 1.30"
+  ],
+  "relatedTopicIds": [
+    "kubernetes-resources",
+    "kubernetes-deployment",
+    "kubernetes-ingress"
+  ],
+  "references": [
+    {
+      "label": "Kubernetes: Concepts",
+      "url": "https://kubernetes.io/docs/concepts/"
+    },
+    {
+      "label": "Kubernetes: kubectl reference",
+      "url": "https://kubernetes.io/docs/reference/kubectl/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "concepto",
+      "title": "Qué hace",
+      "type": "explanation",
+      "text": "ClusterIP permite acceder al Deployment dentro del clúster mediante un nombre estable. El selector busca Pods con app: web."
+    },
+    {
+      "id": "cuando-usar",
+      "title": "Cuándo usarlo",
+      "type": "useCases",
+      "text": "ClusterIP sirve para acceso dentro del clúster. Ingress puede dirigir tráfico HTTP hacia este Service."
+    },
+    {
+      "id": "ejemplo",
+      "title": "Ejemplo mínimo",
+      "type": "code",
+      "language": "yaml",
+      "version": "Kubernetes 1.30",
+      "code": "apiVersion: v1\nkind: Service\nmetadata:\n  name: web\n  namespace: demo\nspec:\n  type: ClusterIP\n  selector: { app: web }\n  ports:\n    - port: 80\n      targetPort: 80"
+    },
+    {
+      "id": "problemas",
+      "title": "Problemas frecuentes",
+      "type": "troubleshooting",
+      "text": "Si no responde, compara el selector con las etiquetas de los Pods y revisa sus endpoints."
+    }
+  ]
+}

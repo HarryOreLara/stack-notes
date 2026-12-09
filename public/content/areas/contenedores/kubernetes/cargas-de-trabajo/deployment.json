@@ -1,0 +1,60 @@
+{
+  "id": "kubernetes-deployment",
+  "slug": "deployment",
+  "technologyId": "kubernetes",
+  "moduleId": "kubernetes-cargas",
+  "title": "Deployment",
+  "summary": "Mantiene réplicas de Pods y permite actualizaciones declarativas.",
+  "difficulty": "Inicial",
+  "tags": [
+    "workloads",
+    "réplicas"
+  ],
+  "versions": [
+    "Kubernetes 1.30"
+  ],
+  "relatedTopicIds": [
+    "kubernetes-resources",
+    "kubernetes-pod",
+    "kubernetes-service",
+    "kubernetes-hpa"
+  ],
+  "references": [
+    {
+      "label": "Kubernetes: Concepts",
+      "url": "https://kubernetes.io/docs/concepts/"
+    },
+    {
+      "label": "Kubernetes: kubectl reference",
+      "url": "https://kubernetes.io/docs/reference/kubectl/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "concepto",
+      "title": "Qué hace",
+      "type": "explanation",
+      "text": "Mantiene dos réplicas y permite actualizaciones declarativas. El selector debe coincidir con las etiquetas del Pod."
+    },
+    {
+      "id": "cuando-usar",
+      "title": "Cuándo usarlo",
+      "type": "useCases",
+      "text": "Úsalo para aplicaciones sin estado que necesitan réplicas y recuperación automática. Un Service puede darles una dirección estable."
+    },
+    {
+      "id": "ejemplo",
+      "title": "Ejemplo mínimo",
+      "type": "code",
+      "language": "yaml",
+      "version": "Kubernetes 1.30",
+      "code": "apiVersion: apps/v1\nkind: Deployment\nmetadata:\n  name: web\n  namespace: demo\nspec:\n  replicas: 2\n  selector:\n    matchLabels: { app: web }\n  template:\n    metadata:\n      labels: { app: web }\n    spec:\n      containers:\n        - name: nginx\n          image: nginx:1.27\n          ports: [{ containerPort: 80 }]"
+    },
+    {
+      "id": "problemas",
+      "title": "Problemas frecuentes",
+      "type": "troubleshooting",
+      "text": "Si no aparecen Pods, compara selector y etiquetas de la plantilla; consulta eventos del Deployment."
+    }
+  ]
+}
